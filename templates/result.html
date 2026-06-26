@@ -1,63 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Result</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Report</title>
     <style>
+        :root {
+            --bg: #f3f7ff;
+            --card: #ffffff;
+            --accent: #2563eb;
+            --accent-2: #14b8a6;
+            --text: #162033;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: Arial;
-            background-color: #f4f6f8;
-            text-align: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg), #e8f1ff);
+            color: var(--text);
+            padding: 24px;
         }
-
+        .container {
+            max-width: 960px;
+            margin: auto;
+        }
         .card {
-            background: white;
-            margin: 20px auto;
+            background: var(--card);
             padding: 20px;
-            width: 50%;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px gray;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+            margin-bottom: 16px;
         }
-
-        .highlight {
-            color: red;
-            font-weight: bold;
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
         }
-
+        .highlight { color: var(--accent-2); font-weight: 700; }
+        .item-list { display: grid; gap: 12px; }
+        .pill {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
         a {
+            display: inline-block;
+            margin-top: 16px;
             text-decoration: none;
             color: white;
-            background: black;
-            padding: 10px;
-            border-radius: 5px;
+            background: var(--accent);
+            padding: 10px 14px;
+            border-radius: 999px;
+        }
+        img { width: 100%; max-width: 480px; border-radius: 12px; }
+        @media (max-width: 700px) {
+            .summary-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-
 <body>
+    <div class="container">
+        <h1>Expense Report</h1>
 
-<h2>Expense Report</h2>
+        <div class="summary-grid">
+            <div class="card">
+                <h3>Total Spending</h3>
+                <p class="highlight">₹{{ "%.2f"|format(summary.total) }}</p>
+            </div>
+            <div class="card">
+                <h3>Highest Spending Category</h3>
+                <p class="highlight">{{ summary.highest_category }}</p>
+            </div>
+        </div>
 
-<div class="card">
-    <h3>Total Spending: ₹{{ total }}</h3>
-    <h3>Highest Spending Category: <span class="highlight">{{ max_category }}</span></h3>
-</div>
+        <div class="card">
+            <h3>Category Totals</h3>
+            {% for category, amount in summary.category_totals.items() %}
+            <p><strong>{{ category }}</strong>: ₹{{ "%.2f"|format(amount) }}</p>
+            {% endfor %}
+        </div>
 
-{% for item in items %}
-<div class="card">
-    <p><b>{{ item.name }}</b></p>
-    <p>Amount: ₹{{ item.amount }}</p>
-    <p>Category: {{ item.category }}</p>
-</div>
-{% endfor %}
+        <div class="card">
+            <h3>Expense Details</h3>
+            <div class="item-list">
+                {% for item in items %}
+                <div>
+                    <strong>{{ item.name }}</strong>
+                    <div>Amount: ₹{{ "%.2f"|format(item.amount) }}</div>
+                    <span class="pill">{{ item.category }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
 
-{% if graph %}
-    <h2>Expense Distribution</h2>
-    <img src="{{ url_for('static', filename='graph.png') }}" width="400">
-{% endif %}
+        {% if graph %}
+        <div class="card">
+            <h3>Expense Distribution</h3>
+            <img src="{{ url_for('static', filename='graph.png') }}" alt="Expense distribution chart">
+        </div>
+        {% endif %}
 
-<br>
-<a href="/">Go Back</a>
-
+        <a href="/">Analyze Another Set</a>
+    </div>
 </body>
 </html>
