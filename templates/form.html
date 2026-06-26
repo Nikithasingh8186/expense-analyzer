@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            margin: 50px auto;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Smart Expense Analyzer</h2>
+
+<form action="/result" method="POST">
+
+Enter number of expenses:
+<input type="number" name="n" required><br><br>
+
+<script>
+function generateInputs() {
+    let n = document.getElementsByName('n')[0].value;
+    let container = document.getElementById("inputs");
+    container.innerHTML = "";
+
+    for (let i = 0; i < n; i++) {
+        container.innerHTML += `
+        <h3>Expense ${i+1}</h3>
+        <input type="text" name="name${i}" placeholder="Item Name" required>
+        <input type="number" step="0.01" name="amount${i}" placeholder="Amount" required>
+        <input type="text" name="category${i}" placeholder="Category" required><br><br>
+        `;
+    }
+}
+</script>
+
+<button type="button" onclick="generateInputs()">Add Expenses</button>
+
+<div id="inputs"></div>
+
+<button type="submit">Analyze</button>
+
+</form>
+</div>
+
+</body>
+</html>

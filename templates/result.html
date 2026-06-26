@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        .highlight {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: black;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Expense Report</h2>
+
+<div class="card">
+    <h3>Total Spending: ₹{{ total }}</h3>
+    <h3>Highest Spending Category: <span class="highlight">{{ max_category }}</span></h3>
+</div>
+
+{% for item in items %}
+<div class="card">
+    <p><b>{{ item.name }}</b></p>
+    <p>Amount: ₹{{ item.amount }}</p>
+    <p>Category: {{ item.category }}</p>
+</div>
+{% endfor %}
+
+{% if graph %}
+    <h2>Expense Distribution</h2>
+    <img src="{{ url_for('static', filename='graph.png') }}" width="400">
+{% endif %}
+
+<br>
+<a href="/">Go Back</a>
+
+</body>
+</html>
